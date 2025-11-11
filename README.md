@@ -1,16 +1,11 @@
-# mini_brewery
+Current Flutter Version - 3.35.0
 
-A new Flutter project.
+# Instruction
+All generated files are pushed, so just do pub.get and run
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# Dependencies
+1. flutter_bloc (State Management)
+2. sqflite (Storage) (I have not used Hive in this Project because, Hive not maintained or may be discontinued)
+3. Freezed & JsonSerizable
+4. Flutter map and Open Street Map (I don't have free tier of google map now, because I have previously used it extensively)
+5. Get it (dependency injection)
