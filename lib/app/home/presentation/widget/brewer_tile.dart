@@ -8,15 +8,39 @@ class BrewerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      minTileHeight: 120,
-      leading: Icon(Icons.coffee_maker_rounded, size: 50),
-      title: Text(entity.name),
-      subtitle: Text(entity.address),
-      titleTextStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-      trailing: IconButton(
-        icon: Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
-        onPressed: onTap,
+    return InkWell(
+      onTap: onTap,
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Icon(Icons.coffee_maker_rounded, size: 50),
+              SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      entity.name,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
+                    SizedBox(height: 5),
+                    Text(entity.address, style: TextStyle(fontSize: 16)),
+                    SizedBox(height: 20),
+                    Text(entity.phone, style: TextStyle(fontSize: 16)),
+                  ],
+                ),
+              ),
+              SizedBox(width: 10),
+              Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
+            ],
+          ),
+        ),
       ),
     );
   }
