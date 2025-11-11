@@ -8,7 +8,7 @@ import 'package:mini_brewery/app/profile/presentation/profile_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
-  static const String route = '/dashboard';
+  static const String route = '/';
 
   @override
   Widget build(BuildContext context) {

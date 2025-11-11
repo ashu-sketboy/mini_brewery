@@ -12,7 +12,7 @@ class GetFavoriteBrewersUsecase {
       List<BrewerEntity> response = await repo.getFavoriteBrewerList();
 
       return response;
-    } on NetworkException catch (e) {
+    } on NetworkException catch (_) {
       throw UseCaseException(message: 'No Data Found');
     } catch (e) {
       throw UseCaseException(message: 'No Data Found');

@@ -29,37 +29,39 @@ class _BrewerDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Details')),
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            BrewerDetailTile(title: 'Name', value: entity.name),
-            BrewerDetailTile(title: 'Type', value: entity.breweryType),
-            BrewerDetailTile(title: 'Address', value: entity.address),
-            BrewerDetailTile(title: 'Phone', value: entity.phone),
-            BrewerDetailTile(title: 'Website', value: entity.websiteUrl),
-            const SizedBox(height: 10),
-            BlocBuilder<BrewerDetailsBloc, BrewerDetailsState>(
-              builder: (context, state) {
-                if (state.status == BrewerDetailsStatus.loading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return IconButton(
-                  onPressed: () {
-                    context.read<BrewerDetailsBloc>().add(
-                      BrewerDetailsEvent.toggleFavourite(entity: entity),
-                    );
-                  },
-                  icon: Icon(
-                    state.isFavorite ? Icons.favorite : Icons.favorite_border,
-                    color: Colors.red,
-                    size: 55,
-                  ),
-                );
-              },
-            ),
-          ],
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              BrewerDetailTile(title: 'Name', value: entity.name),
+              BrewerDetailTile(title: 'Type', value: entity.breweryType),
+              BrewerDetailTile(title: 'Address', value: entity.address),
+              BrewerDetailTile(title: 'Phone', value: entity.phone),
+              BrewerDetailTile(title: 'Website', value: entity.websiteUrl),
+              const SizedBox(height: 10),
+              BlocBuilder<BrewerDetailsBloc, BrewerDetailsState>(
+                builder: (context, state) {
+                  if (state.status == BrewerDetailsStatus.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  return IconButton(
+                    onPressed: () {
+                      context.read<BrewerDetailsBloc>().add(
+                        BrewerDetailsEvent.toggleFavourite(entity: entity),
+                      );
+                    },
+                    icon: Icon(
+                      state.isFavorite ? Icons.favorite : Icons.favorite_border,
+                      color: Colors.red,
+                      size: 55,
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

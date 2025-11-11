@@ -17,60 +17,65 @@ class ProfileScreen extends StatelessWidget {
           'https://avatars.githubusercontent.com/u/9919?s=280&v=4', // sample image
     };
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Center(
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 50,
-                    backgroundImage: NetworkImage(user['profileImage']!),
+    return SafeArea(
+      child: Scaffold(
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Center(
+                child: Column(
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundImage: NetworkImage(user['profileImage']!),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(user['name']!),
+                    const SizedBox(height: 4),
+                    Text(user['email']!),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      _infoRow(Icons.phone, 'Phone', user['phone']!),
+                      const Divider(),
+                      _infoRow(
+                        Icons.location_on,
+                        'Location',
+                        user['location']!,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  Text(user['name']!),
-                  const SizedBox(height: 4),
-                  Text(user['email']!),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            Card(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    _infoRow(Icons.phone, 'Phone', user['phone']!),
-                    const Divider(),
-                    _infoRow(Icons.location_on, 'Location', user['location']!),
-                  ],
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('About'),
-                    const SizedBox(height: 8),
-                    Text(user['bio']!),
-                  ],
+              const SizedBox(height: 16),
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('About'),
+                      const SizedBox(height: 8),
+                      Text(user['bio']!),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

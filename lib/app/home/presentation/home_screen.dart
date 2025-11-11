@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mini_brewery/app/details/presentation/brewer_details_screen.dart';
 import 'package:mini_brewery/app/home/presentation/bloc/home_bloc.dart';
 import 'package:mini_brewery/app/home/presentation/widget/brewer_tile.dart';
 import 'package:mini_brewery/core/service_locator/service_locator.dart';
@@ -43,37 +45,46 @@ class _HomeScreenState extends State<_HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Home')),
-      body: BlocBuilder<HomeBloc, HomeState>(
-        builder: (context, state) {
-          if (state.status == HomeStatus.loading) {
-            return const Center(child: CircularProgressIndicator());
-          }
+    return SafeArea(
+      child: Scaffold(
+        body: BlocBuilder<HomeBloc, HomeState>(
+          builder: (context, state) {
+            if (state.status == HomeStatus.loading) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-          if (state.brewers.isEmpty) {
-            return Center(child: Text('No Data Found'));
-          }
+            if (state.brewers.isEmpty) {
+              return Center(child: Text('No Data Found'));
+            }
 
-          return ListView.separated(
-            controller: scrollController,
-            itemBuilder: (context, index) {
-              if (index == state.brewers.length) {
-                if (state.isLastPage) {
-                  return SizedBox.shrink();
+            return ListView.separated(
+              controller: scrollController,
+              itemBuilder: (context, index) {
+                if (index == state.brewers.length) {
+                  if (state.isLastPage) {
+                    return SizedBox.shrink();
+                  }
+
+                  return Center(child: Text('Loading...'));
                 }
 
-                return Center(child: Text('Loading...'));
-              }
-
-              return BrewerTile(entity: state.brewers[index]);
-            },
-            separatorBuilder: (context, index) {
-              return SizedBox(height: 10);
-            },
-            itemCount: state.brewers.length + 1,
-          );
-        },
+                return BrewerTile(
+                  entity: state.brewers[index],
+                  onTap: () {
+                    context.pushNamed(
+                      BrewerDetailsScreen.route,
+                      extra: state.brewers[index],
+                    );
+                  },
+                );
+              },
+              separatorBuilder: (context, index) {
+                return SizedBox(height: 10);
+              },
+              itemCount: state.brewers.length + 1,
+            );
+          },
+        ),
       ),
     );
   }
